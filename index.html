@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>汐禾的家 · 田园小屋</title>
+<style>
+*{box-sizing:border-box;user-select:none}body{margin:0;color:#244862;font:15px 'Microsoft YaHei UI',sans-serif;background:radial-gradient(ellipse at 48% 55%,#fffae3 0,#eff8df 41%,#bfdfd9 98%);overflow:hidden}
+canvas{display:block;width:100vw;height:100dvh;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;gap:12px;pointer-events:none;justify-content:center}
+header{top:20px;padding:0 3%;justify-content:space-between;flex-wrap:wrap}footer{bottom:20px;flex-direction:column;gap:8px}
+strong{font-size:24px;display:flex;gap:12px;align-items:center;letter-spacing:1px}
+strong svg{width:45px}nav,#spots,#mode,#tools,#hint,#labels button{display:flex;align-items:center;pointer-events:auto;gap:4px;border-radius:18px;padding:5px;background:#ffffffdf;border:1px solid #fff;box-shadow:0 5px 19px #1c637820;backdrop-filter:blur(12px)}
+button{font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;border:0;color:inherit;background:transparent;padding:10px 14px;border-radius:13px}button:hover{background:#cdf2ed}button[aria-pressed=true]{background:#245571;color:white}button:disabled{opacity:.44;cursor:default}
+nav button{min-width:84px;padding:12px}#tools button{padding:8px 10px;font-size:14px}#tools .icon{font-size:20px;padding:4px 8px}
+#hint{font-size:13px;padding:6px 14px;pointer-events:none}#hint:before{content:'';width:7px;height:7px;border-radius:100%;background:#40b190;margin-right:5px}
+#labels button{padding:4px 11px;font-size:14px;position:fixed;transform:translate(-50%,-50%);border-radius:10px}#labels button:hover{background:#245571;color:white}
+[hidden]{display:none!important}
+@media(min-width:1240px){#mode{position:absolute;left:50%;transform:translateX(-50%)}}
+@media(max-width:960px){strong{font-size:18px;gap:6px}strong svg{width:32px}header{top:9px;gap:6px}button,#tools button{padding:7px 8px;font-size:12px}nav button{min-width:0;padding:8px 10px}footer{bottom:10px}#labels button{font-size:11px;padding:3px 6px}#hint{font-size:11px}}
+@media(max-width:730px){#tools{margin:0 auto}#tools button{font-size:12px}nav{max-width:96vw;justify-content:center;flex-wrap:wrap;gap:1px}nav button{padding:8px 5px}#labels button{font-size:10px;padding:3px}header{justify-content:space-evenly}#mode button{padding:7px}#tools .icon{font-size:16px}}
+@media(max-width:395px){nav button{min-width:20vw}}
+@media(max-height:520px){#hint{display:none}header,footer{gap:3px}header{top:4px}footer{bottom:4px}strong{display:none}#tools{margin:0}#mode,#tools,nav{padding:2px}}
+
+:is(#actions,#bedroom,#bathroom,#entry,#play,#yard){display:flex;align-items:center;gap:3px;pointer-events:auto;justify-content:center;padding:4px;border-radius:18px;background:#ffffffef;box-shadow:0 4px 19px #2b5d6820}
+:is(#actions,#bedroom,#bathroom,#entry,#play,#yard) button{font-size:14px;padding:9px 16px}
+.single nav{background:#ffffffc9;padding:3px}.single nav button{min-width:60px;padding:6px 11px;font-size:13px}
+.dark{background:radial-gradient(ellipse,#566585,#22334f 85%)}.dark strong{color:white}
+@media(max-width:760px){:is(#actions,#bedroom,#bathroom,#entry,#play,#yard){max-width:96vw;flex-wrap:wrap;gap:2px}:is(#actions,#bedroom,#bathroom,#entry,#play,#yard) button,.single nav button{min-width:0;padding:7px;font-size:12px}.single nav button{padding:6px 5px}.single #hint{font-size:11px}}
+@media(max-height:580px){:is(#actions,#bedroom,#bathroom,#entry,#play,#yard) button,.single nav button{padding:4px 7px;font-size:11px}:is(#actions,#bedroom,#bathroom,#entry,#play,#yard){padding:2px}}
+
+.cooking{background:radial-gradient(ellipse at 52% 48%,#fff5d6,#e0f5ec 52%,#b5dfe7)}
+.cooking.dark{background:radial-gradient(ellipse,#566585,#22334f 85%)}
+#kitchen{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;max-width:96vw;gap:3px;pointer-events:auto;padding:5px;border-radius:19px;background:#fffef9f5;box-shadow:0 6px 22px #2b5d6828}
+#kitchen button,#portion{font-size:14px;padding:10px 13px}
+#portion{font-weight:bold;border:0;background:#ffeed1;color:#965023;border-radius:12px;cursor:pointer}
+#kitchen [data-k=cook]{background:#b55530;color:white}
+#kitchen button:disabled{cursor:default;opacity:.5}
+#china{width:min(510px,92vw);color:#244862;border:none;border-radius:23px;padding:20px 23px;background:#fffcf4;box-shadow:0 15px 48px #153c5b30}
+#china::backdrop{background:#153c5b4d;backdrop-filter:blur(4px)}
+#china h2,#china h3{margin:.6em 0;font-size:16px}#china h2{font-size:21px}
+#china form{float:right}#china form button{font-size:14px;background:#245571;color:white;padding:7px 16px}
+#china section div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#china section button{font-size:13px;display:flex;justify-content:center;align-items:center;padding:7px 2px;gap:3px;border:1px solid #b8cccd6b}
+#china section button[aria-pressed=true]{background:#d3efeb;border-color:#65a8aa;color:#184c54}
+@media(max-width:690px){#kitchen button,#portion{font-size:12px;padding:7px 6px}#china{padding:12px}#china svg{width:28px}}
+
+#weather{font:inherit;font-size:14px;font-weight:600;color:#245571;background:#e5f3fa;border:0;border-radius:12px;padding:8px;cursor:pointer}
+body[data-weather=rain]:not(.dark){background:radial-gradient(ellipse,#e6edf3,#99b4cd)}
+body[data-weather=cloud]:not(.dark){background:radial-gradient(ellipse,#fffff4,#c3d7e4)}
+body[data-weather=snow]:not(.dark){background:radial-gradient(ellipse,#ffffff,#bed7f1)}
+@media(max-width:960px){#weather{font-size:12px;padding:6px}#tools{gap:1px}#tools button{padding:6px}}
+@media(max-width:370px){#tools button{padding:5px 3px}#weather{padding:3px}}
+#trip{display:flex;pointer-events:auto;gap:5px;padding:3px;background:#fffffff0;border-radius:16px;box-shadow:0 3px 12px #294c621f}
+#trip button{font-size:13px;padding:6px 14px}
+#tools{max-width:96vw;flex-wrap:wrap;justify-content:center} @media(max-width:480px){#tools button{padding:5px 3px} #tools .icon{padding:3px 5px}}
+#yard{flex-wrap:wrap;max-width:96vw}</style><meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="和阿汐一起生活的方块小屋。去院子散步，看看小河里的锦鲤。">
+<style>#arrival{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#d7f4e8,#e7edff);color:#21465d;z-index:99999;text-align:center;padding:25px;pointer-events:auto}#arrival h1{font-size:26px;margin:10px}#arrival p{font-size:16px;max-width:26em;line-height:1.7}html[data-ready=yes] #arrival{display:none}</style></head><body><section id="arrival" role="status"><div><div style="font-size:42px">🐳</div><h1>汐禾的家</h1><p id="message">正在打开小屋…</p><noscript>请启用 JavaScript 后刷新页面。</noscript></div></section>
+<canvas aria-label="汐禾的家三维剖视模型"></canvas><div id="labels"></div>
+<header><strong><svg viewBox="0 0 21 15" shape-rendering="crispEdges"><path fill="#375e9f" d="M1 7h2V5h2V4h7v1h2v2h1v1h2V6h-1V4h2v1h1V4h2v4h-2v2h-2v2h-3v1h-3v1H5v-1H3v-1H1z"/><path fill="#fff" d="M2 10h7v1h6v1h-3v1H5v-1H3zM4 7h1v1H4z"/><path fill="#6cbecf" d="M7 3V2H5V0h3v1h1V0h3v2h-2v1z"/></svg>汐禾的家</strong><div id="mode"><button>立体</button><button>俯视</button><button>入户视角</button></div><div id="tools"><select id="weather" aria-label="天气"><option value="clear">晴天</option><option value="cloud">多云</option><option value="rain">下雨</option><option value="snow">下雪</option></select><button id="daytime">切夜晚</button><button id="wall">完整墙高</button><button id="open">关门</button><button id="label">标注</button><button class="icon" id="sub" aria-label="缩小">−</button><button class="icon" id="add" aria-label="放大">＋</button><button class="icon" id="reset" title="恢复全屋视角" aria-label="重置">↺</button></div></header>
+<footer><div id="hint"></div><div id="trip" hidden><button id="wander">自由走动</button><button id="skip">跳过行走</button></div><div id="yard" hidden><button data-yard="swing">荡秋千</button><button data-yard="water">浇花</button><button data-yard="bench">坐长椅</button><button data-yard="feed">喂鱼</button><button data-yard="gazebo">去亭子</button><button data-yard="avenue">林荫道</button><button data-yard="willows">观瀑</button><button id="yardZoom">跟随</button><button data-yard="snowman" hidden>堆雪人</button><button data-yard="stop" hidden>停下来</button><button data-yard="light">夜灯</button></div><div id="play" hidden><button data-play="slide">滑滑梯</button><button data-play="pool">海洋球</button><button data-play="bounce">蹦床</button><button data-play="stop" hidden>结束玩耍</button><button data-play="light">夜灯</button></div><div id="entry" hidden><button data-entry="shoes">换拖鞋</button><button data-entry="light">夜灯</button></div><div id="bathroom" hidden><button data-bath="change">换浴巾</button><button data-bath="wash">泡澡</button><button data-bath="light">夜灯</button></div><div id="bedroom" hidden><button data-bed="wave">挥手</button><button data-bed="sleep">睡觉</button><button data-bed="dress">换冬装</button><button data-bed="music">放唱片</button><button data-bed="light">夜灯</button></div><div id="actions"><button data-do="wave">挥手</button><button data-do="sofa">坐沙发</button><button data-do="hug">抱鲸鱼</button><button data-do="tea">喝茶</button><button data-do="read">读书</button><button data-do="tv">看电视</button><button data-do="screen">关电视</button><button data-do="light">夜灯</button></div><div id="kitchen" hidden><button data-k="wave">挥手</button><button data-k="bowls">选碗</button><select id="portion" aria-label="煮几碗"><option value="1">1 碗</option><option value="2" selected>2 碗</option><option value="3">3 碗</option><option value="4">4 碗</option></select><button data-k="cook">煮饭</button><button data-k="eat">阿汐吃饭</button><button data-k="owner">吃我的饭</button><button data-k="save" hidden>收存我的饭</button><button data-k="retrieve" hidden>取回留饭</button><button id="kLight">夜灯</button></div><nav></nav><div id="spots"></div></footer><dialog id="china"><form method="dialog"><button>选好了</button></form><h2>下一锅用的碗</h2><section></section></dialog><script type="module">
+const note=document.getElementById('message')
+try{
+ const probe=document.createElement('canvas').getContext('webgl2')
+ if(!probe)note.textContent='浏览器未能开启 WebGL 2。请用新版 Chrome、Edge 或 Safari 打开，并开启硬件加速。'
+ else{
+ probe.getExtension('WEBGL_lose_context')?.loseContext()
+ const timer=setTimeout(()=>{if(!document.documentElement.dataset.ready)note.textContent='小屋加载较慢，请稍候。若一直没有进入，请刷新页面或换个浏览器。'},15000)
+ await import('./house.js')
+ if(document.documentElement.dataset.ready)clearTimeout(timer)
+ }
+}catch{note.textContent='小屋没能打开。请检查网络，刷新页面，或换用新版浏览器。'}
+</script></body></html>
